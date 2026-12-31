@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karmaprakash97534.github.io/shubham-Computer-Academy/sitemap.xml
