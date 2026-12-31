@@ -33,16 +33,14 @@ export class AppComponent {
     const q=this.chatQuestion.trim();
     if (!q || this.chatSending) return;
 
-    this.chatMessages.push({from:'user',text:q});
-    this.chatQuestion='';
-    this.chatSending=true;
-
     if (!environment.aiApiUrl) {
-      this.chatSending=false;
-      this.chatQuestion=q;
       this.askFallback();
       return;
     }
+
+    this.chatMessages.push({from:'user',text:q});
+    this.chatQuestion='';
+    this.chatSending=true;
 
     try {
       const response=await fetch(environment.aiApiUrl,{
