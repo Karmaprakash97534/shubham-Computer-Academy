@@ -5,3 +5,19 @@
 :root{--cca-ink:#10283f;--cca-teal:#087f78;--cca-mint:#8ce0cf;--cca-gold:#f2bd55}
 body{background:#f5f8f7;color:var(--cca-ink)}header{border-bottom:1px solid #e7efed;backdrop-filter:blur(14px)}.logo{background:linear-gradient(145deg,#10283f,#087f78);color:white;box-shadow:0 7px 18px #087f7830}.brand strong{color:var(--cca-ink)}.brand small{color:#718a91}nav a{transition:.2s}nav a:hover{color:var(--cca-teal)}.navbtn{background:linear-gradient(120deg,#087f78,#0e9b8d);box-shadow:0 8px 20px #087f782b}.hero{background:radial-gradient(circle at 82% 18%,#248b7d66,transparent 28%),linear-gradient(118deg,#0b2035,#123b54 56%,#087f78)}.hero em{color:#8ce0cf}.hero label,.section label,.about label,.modes label,.contact label{color:#f2bd55}.yellow{background:linear-gradient(120deg,#8ce0cf,#b4efdf);color:#10283f;box-shadow:0 10px 24px #061e2b28}.screen{box-shadow:0 25px 60px #061e2b55;border-color:#172f40}.screen b,.screen strong{color:var(--cca-teal)}.seal{background:#f2bd55;color:#10283f;border-color:#fff}.stats{border:1px solid #e9f0ee;box-shadow:0 18px 50px #123b5410}.stats b{color:var(--cca-teal)}.section h2 em,.about h2 em,.modes h2 em{color:var(--cca-teal)}.card{border-radius:14px;box-shadow:0 8px 26px #15374b08;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#b6ddd6;box-shadow:0 20px 45px #087f7818}.card label,.card a{color:var(--cca-teal)}.pills button.active{background:var(--cca-ink);border-color:var(--cca-ink)}.about{background:linear-gradient(135deg,#e9f4f1,#f3f8f6)}.benefits article{border:1px solid #e6efeb;box-shadow:0 8px 22px #123b5408}.benefits b{color:var(--cca-teal)}.modes{background:radial-gradient(circle at 90% 0%,#167d7666,transparent 30%),linear-gradient(120deg,#10283f,#16445a)}.contact{background:linear-gradient(110deg,#dff4ef,#eaf7f3);color:var(--cca-ink)}.contact h2{color:var(--cca-ink)}.contact p{color:#647d82}.contact label{color:var(--cca-teal)}.gallery-art{background:radial-gradient(circle at 70% 20%,#36b4a0 0%,transparent 32%),linear-gradient(135deg,#10283f,#087f78)}.gallery-tile.teal{background:linear-gradient(145deg,#ddf4ee,#f1fbf7)}.gallery-tile.gold{background:linear-gradient(145deg,#fff0d2,#fff9ed)}.reviews{background:#edf5f2}.review-grid article{box-shadow:0 8px 24px #10283f08}.review-grid .stars{color:var(--cca-gold)}footer{border-top:1px solid #e7efed}footer b,footer a{color:var(--cca-teal)}
 @media(max-width:520px){.hero{background:radial-gradient(circle at 90% 35%,#248b7d55,transparent 28%),linear-gradient(145deg,#0b2035,#087f78)}}
+
+/* Admission enquiry and FAQ */
+.admission{background:linear-gradient(135deg,#eaf5f2,#f8fbfa)}
+.admission-panel{max-width:560px;margin:28px auto 0;padding:28px;background:#fff;border:1px solid #dcebe6;border-radius:18px;box-shadow:0 18px 48px #10283f12;display:grid;gap:10px}
+.admission-panel>label{font-size:11px;font-weight:800;color:var(--cca-ink);letter-spacing:.2px}
+.admission-panel input,.admission-panel select{width:100%;min-height:46px;border:1px solid #d9e6e1;border-radius:8px;background:#fbfdfc;padding:0 13px;color:var(--cca-ink);font:13px 'DM Sans',sans-serif;outline:none}
+.admission-panel input:focus,.admission-panel select:focus{border-color:var(--cca-teal);box-shadow:0 0 0 3px #087f7818}
+.admission-submit{margin:12px 0 0;text-align:center}
+.admission-panel small{font-size:10px;line-height:1.6;color:#71838a}
+.faq{background:#fff}
+.faq-list{max-width:780px;margin:28px auto 0;display:grid;gap:10px}
+.faq-list details{background:#f7faf9;border:1px solid #e4eeea;border-radius:10px;padding:17px 20px}
+.faq-list summary{cursor:pointer;font:700 13px Manrope;color:var(--cca-ink)}
+.faq-list details[open]{border-color:#a9d8ce;background:#f2faf7}
+.faq-list p{font-size:12px;line-height:1.7;color:#6d8084;margin:12px 0 0}
+@media(max-width:520px){.admission-panel{padding:20px}.faq-list details{padding:15px}}
