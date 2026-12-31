@@ -38,3 +38,9 @@ body{background:#f5f8f7;color:var(--cca-ink)}header{border-bottom:1px solid #e7e
 .course-detail-panel .detail-note{font-size:11px;color:#c1d8d3}
 .detail-close{position:absolute;right:15px;top:12px;border:0;background:#ffffff20;color:white;border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer}
 @media(max-width:520px){.course-detail-panel{padding:22px 18px}.course-detail-panel h3{font-size:21px}.detail-facts{display:grid}}
+
+/* Course syllabus and learning outcomes */
+.syllabus-block{margin:20px 0 12px;padding:18px 20px;border:1px solid #ffffff2e;border-radius:12px;background:#ffffff0d;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.syllabus-block h4{font:800 12px Manrope;color:#9be6d7;margin:4px 0}
+.syllabus-block ul{margin:0;padding-left:18px;color:#e3f0ed;font-size:11px;line-height:1.85}
+@media(max-width:520px){.syllabus-block{grid-template-columns:1fr;padding:16px}}
