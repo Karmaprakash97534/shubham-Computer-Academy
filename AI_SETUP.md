@@ -1,34 +1,53 @@
-# Gemini AI Support Setup
+# AI Support Setup — Career Computer Academy
 
-The GitHub Pages site remains the public frontend. The `api/chat.js` serverless function must be deployed on Vercel as the secure Gemini proxy.
+The public website is hosted on GitHub Pages. Its production Angular configuration calls the Vercel serverless endpoint:
 
-## 1. Deploy the backend
+`https://shubham-computer-academy.vercel.app/api/chat`
+
+## 1. Configure the Vercel project
 
 1. Sign in to Vercel with the GitHub account that owns this repository.
-2. Import `Karmaprakash97534/shubham-Computer-Academy` as a new Vercel project.
-3. Keep the project root at the repository root. Use the existing `vercel.json` build settings.
-4. Add the environment variable `GEMINI_API_KEY` in Vercel Project Settings → Environment Variables. Paste the key created in Google AI Studio there only. Never commit the key or put it in a `VITE_*` variable.
-5. Deploy. The serverless endpoint will be `https://YOUR-VERCEL-DOMAIN/api/chat`.
+2. Import `Karmaprakash97534/shubham-Computer-Academy`.
+3. Keep the project root at the repository root so Vercel can discover `api/chat.js`.
+4. In Project Settings → Environment Variables, add the following variables. Select **Production** (and Preview too if you use preview deployments).
 
-## 2. Connect GitHub Pages to the backend
+| Name | Value |
+| --- | --- |
+| `GEMINI_API_KEY` | Your private Gemini API key from Google AI Studio |
+| `OPENAI_API_KEY` | Your private OpenAI API key |
 
-1. In this repository, open Settings → Secrets and variables → Actions → New repository secret.
-2. Name the secret `VITE_AI_API_URL`.
-3. Set its value to the Vercel project origin only, for example `https://your-project.vercel.app` (do not add `/api/chat`).
-4. Re-run the GitHub Pages deployment workflow or push a new commit.
+5. Save the variables and redeploy the Vercel project. Environment-variable changes do not update an existing deployment until it is redeployed.
 
-The deployment workflow reads this secret at build time. If it is absent, the website continues to use the built-in guided FAQ answers.
+Do not paste either key into Angular files, GitHub source code, public build variables, screenshots, or chat messages.
 
-## 3. Create a Gemini key
+## 2. Check the endpoint
 
-Create a Gemini API key in Google AI Studio: https://aistudio.google.com/app/apikey
+The endpoint is `https://shubham-computer-academy.vercel.app/api/chat`.
 
-The backend currently uses the Gemini 2.5 Flash `generateContent` endpoint. Check current Google AI Studio availability, quotas and billing terms for your account before production use.
+The browser sends a POST request with JSON shaped like:
 
-## Security notes
+```json
+{ "message": "What courses are available?", "provider": "gemini" }
+```
 
-- The Gemini key is read only from the server-side `GEMINI_API_KEY` environment variable.
-- The browser sends questions to the Vercel endpoint; it never receives the Gemini key.
-- The endpoint limits message length and chat history and returns generic upstream errors.
-- Review Vercel usage limits and add rate limiting/abuse protection before promoting the chatbot widely.
-- The assistant is instructed not to invent fees, schedules, duration, official syllabus, placements or accreditation.
+Choose `gemini` or `openai` in the website's AI Support panel. A successful response contains an `answer` field.
+
+A GET request is not a chatbot test; the endpoint accepts POST and OPTIONS only. Test from the deployed website after setting the keys.
+
+## 3. Local development
+
+The development configuration in `src/environments/environment.ts` leaves `aiApiUrl` empty. In that case, the website uses its built-in guided FAQ responses. Production uses the Vercel URL in `src/environments/environment.prod.ts`.
+
+## 4. Troubleshooting
+
+- **503 / provider not configured:** Add the matching environment variable in Vercel and redeploy.
+- **502 / provider temporarily unavailable:** Check the provider key, API access, quota and billing in the provider dashboard; then inspect Vercel Function logs.
+- **CORS error:** Confirm the site is opened from the allowed GitHub Pages origin and that the API is deployed to the configured Vercel domain.
+- **404:** Confirm the Vercel project is connected to this repository, its root directory is the repository root, and `api/chat.js` is included in the deployment.
+
+## Security and production readiness
+
+- API keys are read only on the server and must never be exposed in frontend code.
+- The endpoint validates the HTTP method and message length, restricts browser origins, applies a 25-second upstream timeout and returns generic provider errors.
+- CORS is not authentication and does not stop direct scripted requests. Add Vercel Firewall/rate-limit or another server-side abuse-control layer and monitor provider usage before promoting the public chatbot widely.
+- The assistant must not invent fees, batch schedules, course durations, official syllabus, placements, accreditation or student results.
