@@ -8,5 +8,5 @@ export const environment = {
     trainingModes: ['Online', 'Classroom'] as const
   },
   // Public endpoint only. Never put Gemini/API secrets in this file.
-  aiApiUrl: '/api/chat'
+  aiApiUrl: 'https://shubham-computer-academy.vercel.app/api/chat'
 };
