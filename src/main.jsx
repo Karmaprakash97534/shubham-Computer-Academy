@@ -4,23 +4,18 @@ import { ArrowRight, BookOpen, BriefcaseBusiness, CheckCircle2, Clock3, Graduati
 import './styles.css';
 
 const courses = [
-  {name:'PGDCA',category:'Diploma',duration:'12 months',level:'Diploma',desc:'Post Graduate Diploma in Computer Applications with practical office, programming and database skills.'},
-  {name:'DCA',category:'Diploma',duration:'6 months',level:'Diploma',desc:'Computer fundamentals, office productivity, internet, typing and essential applications.'},
-  {name:'Advanced Excel',category:'Office & Accounting',duration:'6–8 weeks',level:'Beginner to intermediate',desc:'Formulas, functions, charts, pivot tables, dashboards and practical reporting.'},
-  {name:'MS Office',category:'Office & Accounting',duration:'8–12 weeks',level:'Beginner',desc:'Microsoft Word, Excel, PowerPoint, document formatting and office productivity.'},
-  {name:'Tally Prime with GST',category:'Office & Accounting',duration:'8–12 weeks',level:'Beginner',desc:'Accounting basics, vouchers, inventory, GST entries and business reports.'},
-  {name:'Data Entry Operator',category:'Office & Accounting',duration:'6–8 weeks',level:'Beginner',desc:'Typing practice, data accuracy, spreadsheets, document handling and office workflows.'},
-  {name:'Java Full Stack Development',category:'Software Development',duration:'6 months',level:'Career track',desc:'Core Java, OOP, SQL, Spring Boot, REST APIs, frontend fundamentals and project work.'},
-  {name:'Python Programming',category:'Software Development',duration:'8–12 weeks',level:'Beginner',desc:'Python fundamentals, problem solving, files, modules and practical mini projects.'},
-  {name:'Web Development',category:'Software Development',duration:'4–6 months',level:'Career track',desc:'HTML, CSS, JavaScript, responsive layouts, React fundamentals and deployment.'},
-  {name:'Manual Software Testing',category:'Software Testing',duration:'6–8 weeks',level:'Career track',desc:'SDLC, STLC, test scenarios, test cases, defect lifecycle and functional testing.'},
-  {name:'Automation Testing – Selenium',category:'Software Testing',duration:'8–12 weeks',level:'Career track',desc:'Java, Selenium WebDriver, TestNG, Maven, Page Object Model and automation practice.'},
-  {name:'Playwright Testing',category:'Software Testing',duration:'6–8 weeks',level:'Intermediate',desc:'Browser automation, locators, assertions, fixtures and end-to-end testing.'},
-  {name:'API Testing with Postman',category:'Software Testing',duration:'4–6 weeks',level:'Beginner to intermediate',desc:'HTTP methods, status codes, collections, environments and API validation.'},
-  {name:'AWS Cloud Fundamentals',category:'Cloud & DevOps',duration:'8–10 weeks',level:'Beginner',desc:'Cloud concepts, core AWS services, IAM, compute, storage and deployment basics.'},
-  {name:'Linux & Networking',category:'IT & Networking',duration:'8–10 weeks',level:'Beginner',desc:'Linux commands, operating systems, networking concepts and troubleshooting.'},
-  {name:'Graphic Design with Canva',category:'Design & Digital Marketing',duration:'4–6 weeks',level:'Beginner',desc:'Design fundamentals and practical social media, poster and presentation designs.'},
-  {name:'Digital Marketing',category:'Design & Digital Marketing',duration:'8–10 weeks',level:'Beginner',desc:'SEO, social media, content planning, campaign basics and analytics.'}
+  {name:'PGDCA',category:'Diploma',duration:'Duration on enquiry',level:'Diploma',desc:'Post Graduate Diploma in Computer Applications with practical computer and office skills.'},
+  {name:'DCA',category:'Diploma',duration:'Duration on enquiry',level:'Diploma',desc:'Computer fundamentals, office applications, internet and essential digital skills.'},
+  {name:'Basic Computer Course',category:'Computer Skills',duration:'Beginner level',level:'Beginner',desc:'Computer basics, Windows, files and folders, internet, email and everyday computer use.'},
+  {name:'Data Entry Operator',category:'Computer Skills',duration:'Job-oriented course',level:'Beginner',desc:'Typing, data accuracy, spreadsheet work and document handling.'},
+  {name:'CPCT Hindi & English Typing',category:'Computer Skills',duration:'Practice-based',level:'Beginner',desc:'Hindi and English typing practice with speed and accuracy development.'},
+  {name:'MS Office',category:'Office & Accounting',duration:'Practical training',level:'Beginner',desc:'Microsoft Word, Excel, PowerPoint and office productivity.'},
+  {name:'Advanced Excel',category:'Office & Accounting',duration:'Practical training',level:'Intermediate',desc:'Formulas, functions, charts, pivot tables and reporting.'},
+  {name:'Tally Prime with GST',category:'Office & Accounting',duration:'Practical training',level:'Beginner',desc:'Accounting basics, vouchers, GST entries, inventory and business reports.'},
+  {name:'AutoCAD',category:'Design',duration:'Course details on enquiry',level:'Beginner',desc:'Learn drafting tools and computer-aided design fundamentals.'},
+  {name:'Internet & Email',category:'Computer Skills',duration:'Beginner level',level:'Beginner',desc:'Web browsing, email communication, online forms and safe internet use.'},
+  {name:'Computer Fundamentals',category:'Computer Skills',duration:'Beginner level',level:'Beginner',desc:'Hardware, software, operating systems and essential digital literacy.'},
+  {name:'Office Assistant Skills',category:'Office & Accounting',duration:'Job-oriented course',level:'Beginner',desc:'Documents, spreadsheets, presentations and common office workflows.'}
 ];
 const categories = ['All Courses', ...new Set(courses.map(c=>c.category))];
 function App(){
