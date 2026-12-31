@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../environments/environment';
 
 type Course={name:string;category:string;level:string;duration:string;description:string;topics:string[]};
 @Component({selector:'cca-root',standalone:true,imports:[CommonModule,FormsModule],templateUrl:'./app.component.html'})
 export class AppComponent {
-  readonly phone='917999061439';
+  readonly phone=environment.academy.phonePrimary;
   readonly courses:Course[]=[
     {name:'PGDCA',category:'Diploma',level:'Diploma',duration:'Confirm with academy',description:'Post Graduate Diploma in Computer Applications with practical computer and office skills.',topics:['Computer fundamentals and operating systems','Office productivity and spreadsheets','Database concepts and practical SQL','Internet and digital applications','Programming and project work (confirm syllabus)']},
     {name:'DCA',category:'Diploma',level:'Diploma',duration:'Confirm with academy',description:'Computer fundamentals, office applications, internet and essential digital skills.',topics:['Computer fundamentals','Word processing and spreadsheets','Presentations, internet and email','Basic database and practical assignments']},
@@ -26,5 +27,22 @@ export class AppComponent {
   wa(message:string){return 'https://wa.me/'+this.phone+'?text='+encodeURIComponent(message);}
   enquire(course=''){return this.wa('Hello Career Computer Academy, please share syllabus, fees and batch details'+(course?' for '+course:'')+'.');}
   submitEnquiry(){const msg='Hello Career Computer Academy, I would like to enquire about admission.\nName: '+this.name+'\nMobile: '+this.mobile+'\nCourse: '+(this.chosenCourse||'Please suggest a course')+'\nTraining mode: '+this.trainingMode+'\nPlease share syllabus, fees, batch timings and admission details.';window.open(this.wa(msg),'_blank','noopener');}
-  ask(){const q=this.chatQuestion.trim();if(!q)return;this.chatMessages.push({from:'user',text:q});this.chatQuestion='';const s=q.toLowerCase();let a='For confirmed fees, batch timings and seat availability, please call 79990 61439 or 91721 52822.';if(s.includes('course')||s.includes('list'))a='Courses include PGDCA, DCA, Basic Computer, Data Entry, CPCT Typing, MS Office, Advanced Excel, Tally Prime with GST, AutoCAD, Internet & Email and Office Assistant Skills.';else if(s.includes('fee')||s.includes('price'))a='Current fees are not published online. Please WhatsApp 79990 61439 for the latest fee details.';else if(s.includes('pgdca'))a='PGDCA is available in our catalogue. Ask the academy to confirm the current approved syllabus, duration and fees.';else if(s.includes('online')||s.includes('classroom'))a='Online and classroom training modes are offered. Contact the academy to confirm the current batch availability.';else if(s.includes('address')||s.includes('location'))a='Chhatrachhaya Colony, near Narayandas School, Pithampur, Dhar, Madhya Pradesh.';else if(s.includes('admission')||s.includes('join'))a='Use the Admission Enquiry form on this page or WhatsApp 79990 61439.';this.chatMessages.push({from:'bot',text:a});}
+  async ask(){
+    const q=this.chatQuestion.trim();
+    if (!q) return;
+    if (environment.aiApiUrl) {
+      this.chatMessages.push({from:'user',text:q});
+      this.chatQuestion='';
+      try {
+        const response=await fetch(environment.aiApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+        const data=await response.json();
+        this.chatMessages.push({from:'bot',text:data.answer||data.error||'Please contact the academy for help.'});
+      } catch {
+        this.chatMessages.push({from:'bot',text:'AI support is temporarily unavailable. Please WhatsApp 79990 61439 or 91721 52822.'});
+      }
+      return;
+    }
+    this.askFallback();
+  }
+  askFallback(){const q=this.chatQuestion.trim();if(!q)return;this.chatMessages.push({from:'user',text:q});this.chatQuestion='';const s=q.toLowerCase();let a='For confirmed fees, batch timings and seat availability, please call 79990 61439 or 91721 52822.';if(s.includes('course')||s.includes('list'))a='Courses include PGDCA, DCA, Basic Computer, Data Entry, CPCT Typing, MS Office, Advanced Excel, Tally Prime with GST, AutoCAD, Internet & Email and Office Assistant Skills.';else if(s.includes('fee')||s.includes('price'))a='Current fees are not published online. Please WhatsApp 79990 61439 for the latest fee details.';else if(s.includes('pgdca'))a='PGDCA is available in our catalogue. Ask the academy to confirm the current approved syllabus, duration and fees.';else if(s.includes('online')||s.includes('classroom'))a='Online and classroom training modes are offered. Contact the academy to confirm the current batch availability.';else if(s.includes('address')||s.includes('location'))a='Chhatrachhaya Colony, near Narayandas School, Pithampur, Dhar, Madhya Pradesh.';else if(s.includes('admission')||s.includes('join'))a='Use the Admission Enquiry form on this page or WhatsApp 79990 61439.';this.chatMessages.push({from:'bot',text:a});}
 }
