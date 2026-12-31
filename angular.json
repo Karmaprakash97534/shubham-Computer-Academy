@@ -1,1 +1,39 @@
-{"version":1,"projects":{"academy-angular":{"projectType":"application","root":"angular","sourceRoot":"angular/src","architect":{"build":{"builder":"@angular-devkit/build-angular:application","options":{"outputPath":"dist/angular","index":"angular/src/index.html","browser":"angular/src/main.ts","polyfills":["zone.js"],"tsConfig":"angular/tsconfig.app.json","assets":[],"styles":["angular/src/styles.css"]},"configurations":{"production":{"optimization":true,"outputHashing":"all","baseHref":"/shubham-Computer-Academy/angular/"}},"defaultConfiguration":"production"}}}}}
+{
+  "version": 1,
+  "projects": {
+    "academy-angular": {
+      "projectType": "application",
+      "root": "angular",
+      "sourceRoot": "angular/src",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": {
+              "base": "dist/angular",
+              "browser": ""
+            },
+            "index": "angular/src/index.html",
+            "browser": "angular/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "angular/tsconfig.app.json",
+            "assets": [],
+            "styles": [
+              "angular/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "outputHashing": "all",
+              "baseHref": "/shubham-Computer-Academy/angular/"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}
