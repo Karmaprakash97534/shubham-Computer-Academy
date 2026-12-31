@@ -27,22 +27,40 @@ export class AppComponent {
   wa(message:string){return 'https://wa.me/'+this.phone+'?text='+encodeURIComponent(message);}
   enquire(course=''){return this.wa('Hello Career Computer Academy, please share syllabus, fees and batch details'+(course?' for '+course:'')+'.');}
   submitEnquiry(){const msg='Hello Career Computer Academy, I would like to enquire about admission.\nName: '+this.name+'\nMobile: '+this.mobile+'\nCourse: '+(this.chosenCourse||'Please suggest a course')+'\nTraining mode: '+this.trainingMode+'\nPlease share syllabus, fees, batch timings and admission details.';window.open(this.wa(msg),'_blank','noopener');}
+  aiProvider:'gemini'|'openai'='gemini';
+  chatSending=false;
   async ask(){
     const q=this.chatQuestion.trim();
-    if (!q) return;
-    if (environment.aiApiUrl) {
-      this.chatMessages.push({from:'user',text:q});
-      this.chatQuestion='';
-      try {
-        const response=await fetch(environment.aiApiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
-        const data=await response.json();
-        this.chatMessages.push({from:'bot',text:data.answer||data.error||'Please contact the academy for help.'});
-      } catch {
-        this.chatMessages.push({from:'bot',text:'AI support is temporarily unavailable. Please WhatsApp 79990 61439 or 91721 52822.'});
-      }
+    if (!q || this.chatSending) return;
+
+    this.chatMessages.push({from:'user',text:q});
+    this.chatQuestion='';
+    this.chatSending=true;
+
+    if (!environment.aiApiUrl) {
+      this.chatSending=false;
+      this.chatQuestion=q;
+      this.askFallback();
       return;
     }
-    this.askFallback();
+
+    try {
+      const response=await fetch(environment.aiApiUrl,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:q,provider:this.aiProvider})
+      });
+      const data=await response.json().catch(()=>({}));
+      if (!response.ok) {
+        throw new Error(data.error||'AI service is temporarily unavailable.');
+      }
+      this.chatMessages.push({from:'bot',text:data.answer||'No answer received. Please try again.'});
+    } catch (error) {
+      const message=error instanceof Error?error.message:'AI support is temporarily unavailable.';
+      this.chatMessages.push({from:'bot',text:message+' You can also WhatsApp 79990 61439 or 91721 52822.'});
+    } finally {
+      this.chatSending=false;
+    }
   }
   askFallback(){const q=this.chatQuestion.trim();if(!q)return;this.chatMessages.push({from:'user',text:q});this.chatQuestion='';const s=q.toLowerCase();let a='For confirmed fees, batch timings and seat availability, please call 79990 61439 or 91721 52822.';if(s.includes('course')||s.includes('list'))a='Courses include PGDCA, DCA, Basic Computer, Data Entry, CPCT Typing, MS Office, Advanced Excel, Tally Prime with GST, AutoCAD, Internet & Email and Office Assistant Skills.';else if(s.includes('fee')||s.includes('price'))a='Current fees are not published online. Please WhatsApp 79990 61439 for the latest fee details.';else if(s.includes('pgdca'))a='PGDCA is available in our catalogue. Ask the academy to confirm the current approved syllabus, duration and fees.';else if(s.includes('online')||s.includes('classroom'))a='Online and classroom training modes are offered. Contact the academy to confirm the current batch availability.';else if(s.includes('address')||s.includes('location'))a='Chhatrachhaya Colony, near Narayandas School, Pithampur, Dhar, Madhya Pradesh.';else if(s.includes('admission')||s.includes('join'))a='Use the Admission Enquiry form on this page or WhatsApp 79990 61439.';this.chatMessages.push({from:'bot',text:a});}
 }
