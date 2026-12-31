@@ -9,3 +9,21 @@
 :root{--cca-ink:#10283f;--cca-teal:#087f78;--cca-mint:#8ce0cf;--cca-gold:#f2bd55;--cca-paper:#f5f8f7}
 body{background:var(--cca-paper)}.header{border-bottom:1px solid #e7efed;backdrop-filter:blur(14px)}.brand-icon{background:linear-gradient(145deg,#0d354e,#0a8d80);color:#fff;box-shadow:0 7px 18px #087f7830}.brand b{color:var(--cca-teal)}.nav a{transition:color .2s,transform .2s}.nav a:hover{transform:translateY(-1px)}.nav-cta{background:linear-gradient(120deg,#087f78,#0e9b8d);box-shadow:0 8px 20px #087f782b}.hero{background:radial-gradient(circle at 82% 18%,#248b7d66,transparent 28%),linear-gradient(118deg,#0b2035 0%,#123b54 56%,#087f78 100%)}.hero h1 em{color:#8ce0cf}.eyebrow{letter-spacing:2px}.btn.primary{background:linear-gradient(120deg,#8ce0cf,#b4efdf);box-shadow:0 10px 24px #061e2b28}.art-card{border:1px solid #ffffffaa;box-shadow:0 30px 90px #061e2b66}.float-badge{border:1px solid #e7f4f0}.stats{border:1px solid #e9f0ee;box-shadow:0 18px 50px #123b5410}.stats strong{color:var(--cca-teal)}.section{background-color:var(--cca-paper)}.course-card{border-radius:16px;box-shadow:0 8px 26px #15374b08}.course-card:hover{box-shadow:0 20px 45px #087f7818}.course-icon{background:linear-gradient(145deg,#e2f5f0,#f3fbf8);color:var(--cca-teal)}.chip.active,.chip:hover{background:var(--cca-ink);border-color:var(--cca-ink)}.why{background:linear-gradient(135deg,#e9f4f1,#f3f8f6)}.why-grid>div{border:1px solid #e6efeb;box-shadow:0 8px 22px #123b5408}.training{background:radial-gradient(circle at 90% 0%,#167d7666,transparent 30%),linear-gradient(120deg,#10283f,#16445a)}.contact{background:linear-gradient(110deg,#dff4ef,#eaf7f3)}.btn.light{background:linear-gradient(120deg,#10283f,#087f78);box-shadow:0 10px 24px #10283f20}.gallery-art{background:radial-gradient(circle at 70% 20%,#36b4a0 0%,transparent 32%),linear-gradient(135deg,#10283f,#087f78)}.gallery-tile.teal{background:linear-gradient(145deg,#ddf4ee,#f1fbf7)}.gallery-tile.gold{background:linear-gradient(145deg,#fff0d2,#fff9ed)}.testimonials{background:#edf5f2}.review-grid article{box-shadow:0 8px 24px #10283f08}.stars{color:var(--cca-gold)}footer{border-top:1px solid #e7efed}
 @media(max-width:600px){.brand small{font-size:9px}.hero{background:radial-gradient(circle at 90% 35%,#248b7d55,transparent 28%),linear-gradient(145deg,#0b2035,#087f78)}}
+
+/* Premium interactive course detail experience */
+.course-detail-link{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:9px 12px;border:1px solid #b9ddd5;border-radius:8px;background:#eff9f6;color:#087f78;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.course-detail-link:hover{background:#ddf3ed}
+.course-detail-modal{position:fixed;inset:0;z-index:30;background:#071b2bd9;backdrop-filter:blur(7px);display:grid;place-items:center;padding:22px;overflow:auto}
+.course-detail-content{position:relative;width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;background:#fff;border:1px solid #d9eae5;border-radius:20px;padding:34px;box-shadow:0 30px 100px #061e2b66}
+.course-detail-content h3{font:800 30px Manrope;color:#10283f;margin:12px 0}
+.course-detail-content>p{font-size:13px;line-height:1.7;color:#657b83}
+.detail-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid #dce9e5;border-radius:50%;background:#f4faf8;color:#10283f;display:grid;place-items:center;cursor:pointer}
+.detail-info{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.detail-info span{padding:10px 12px;border-radius:8px;background:#edf6f3;color:#49666a;font-size:11px}
+.detail-info b{color:#087f78}
+.detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.detail-columns>div{padding:18px;border:1px solid #e2eeea;border-radius:12px;background:#f8fbfa}
+.detail-columns h4{font:800 13px Manrope;color:#087f78;margin:0 0 10px}
+.detail-columns ul{margin:0;padding-left:18px;color:#536d72;font-size:11px;line-height:1.9}
+.course-detail-content .detail-disclaimer{font-size:10px;color:#7b8b8e;margin:18px 0 5px}
+@media(max-width:600px){.course-detail-modal{padding:10px}.course-detail-content{padding:25px 18px;max-height:92vh}.course-detail-content h3{font-size:24px}.detail-columns{grid-template-columns:1fr}.detail-close{right:12px;top:12px}}
