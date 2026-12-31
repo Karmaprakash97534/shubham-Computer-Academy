@@ -8,7 +8,7 @@ A responsive, job-oriented computer education website built with **Angular 19**.
 - Online and classroom training information
 - Responsive mobile-friendly layout
 - WhatsApp admission enquiries
-- Guided FAQ assistant with optional Gemini-powered AI support
+- Built-in guided FAQ assistant plus Gemini/OpenAI support through a Vercel serverless API
 - GitHub Actions deployment to GitHub Pages
 - Vercel deployment configuration for the Angular app and secure chat API
 
@@ -39,9 +39,9 @@ In repository Settings → Pages, ensure the source is set to **GitHub Actions**
 
 ### Vercel
 
-The root `vercel.json` configures the Angular production build and publishes `dist/browser`. The build overrides the GitHub Pages base path to `/` for the Vercel domain. The `api/chat.js` serverless function provides the Gemini proxy.
+The root `vercel.json` configures the Angular production build and publishes `dist/browser`. The `api/chat.js` serverless function supports Gemini and OpenAI. The production frontend points to the configured Vercel API URL.
 
-See [AI_SETUP.md](AI_SETUP.md) for the required Vercel environment variable and GitHub Actions secret setup. Never place the Gemini API key in frontend files or GitHub commits.
+See [AI_SETUP.md](AI_SETUP.md) for the required `GEMINI_API_KEY` and `OPENAI_API_KEY` Vercel environment variables and redeployment steps. No provider key belongs in frontend files or GitHub commits. The AI service is not confirmed live until the Vercel variables are configured and both providers are tested.
 
 ## Academy information
 
