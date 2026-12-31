@@ -1,4 +1,4 @@
-# Prakash Computer Academy
+# Career Computer Academy
 
 A responsive, job-oriented computer course catalogue built with React and Vite.
 
@@ -6,7 +6,7 @@ A responsive, job-oriented computer course catalogue built with React and Vite.
 - Course catalogue with live search and category filters
 - Online and classroom training information
 - Responsive mobile-friendly layout
-- WhatsApp enquiry link (generic until official academy contact details are provided)
+- WhatsApp enquiry link
 - GitHub Actions deployment to GitHub Pages
 
 ## Run locally
@@ -27,4 +27,4 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys the site when 
 Expected URL: https://karmaprakash97534.github.io/shubham-Computer-Academy/
 
 ## Before public launch
-Confirm the official institute name, phone/WhatsApp number, address, email, course fees, durations, syllabus and batch schedules. Course durations shown are indicative catalogue content and should be confirmed by the institute.
+Confirm the official phone/WhatsApp number, address, email, course fees, durations, syllabus and batch schedules. Course durations shown are indicative catalogue content and should be confirmed by the institute.
